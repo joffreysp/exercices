@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import lottie from 'lottie-web'
 
 import Sketch from './scripts/sketch.js'
-import circle from './assets/lottie/circle.json'
+import anim from './assets/lottie/anim.json'
 
 const lenis = new Lenis({
   autoRaf: true,
@@ -82,6 +82,32 @@ ScrollTrigger.create({
   scrub: true,
   // markers: true,
   animation: tl,
+})
+
+// Exercice 5 Flip
+
+const cards = document.querySelectorAll('.card')
+cards.forEach(card => {
+  card.addEventListener('click', () => {
+    const state = Flip.getState(cards)
+
+    cards[0].style.order = cards[0].style.order === '1' ? 0 : 1
+
+    Flip.from(state, {
+      duration: 1,
+      ease: 'power2.inOut',
+      scale: false,
+    })
+  })
+})
+
+// Exercice 5.5 Lottie
+lottie.loadAnimation({
+  container: document.querySelector('.lottie__player'),
+  renderer: 'svg',
+  loop: true,
+  autoplay: true,
+  animationData: anim,
 })
 
 // Exercice 6 ThreeJS Cube
